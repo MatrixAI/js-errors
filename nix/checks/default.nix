@@ -23,9 +23,7 @@ let
   lintCheck = lint.mkCheck {
     src = npmLibrary.src;
     name = "errors-lint";
-    npmDependencies = npmLibrary.npmDependencies // {
-      inherit nodejs;
-    };
+    setup = npmLibrary.setupDependencies;
   };
 in
 {
